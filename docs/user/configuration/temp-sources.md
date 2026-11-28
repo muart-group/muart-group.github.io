@@ -11,7 +11,13 @@ If an update from the sensor is not received after 7 min, the component will swi
 internal temperature sensor. Ensure any sensors report at least every 7 minutes.
 
 The heat pump itself will revert back to the internal sensor after approximately 10 minutes without an update, and this
-component enforces that check.
+component enforces that check. Some units revert much sooner (around a minute); see
+[Dealing with Infrequent Sensor Updates](infrequent-sensors.md).
+:::
+
+:::tip
+After an ESP restart there is no temperature to send until the source reports again. See
+[After an ESP restart](infrequent-sensors.md#after-an-esp-restart).
 :::
 
 ```yml
