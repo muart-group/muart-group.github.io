@@ -38,7 +38,7 @@ climate:
   - platform: mitsubishi_itp
     name: "Climate"
     id: main_climate
-		# internal: true # Uncomment this line to hide in Home Assistant
+    # internal: true # Uncomment this line to hide in Home Assistant
     uart_heatpump: hp_uart
   - platform: thermostat
     name: "Meta Climate"
@@ -50,7 +50,7 @@ climate:
     sensor: hp_current_temperature
     min_heating_off_time: 300s
     min_heating_run_time: 300s
-		min_cooling_off_time: 300s
+    min_cooling_off_time: 300s
     min_cooling_run_time: 300s
     min_idle_time: 600s
     heat_action: 

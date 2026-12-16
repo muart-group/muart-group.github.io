@@ -24,10 +24,12 @@ The following entities are exposed by the MITP Component:
 | Binary Sensor | `standby`                         | A binary sensor indicating that the heat pump is in standby.                |
 | Binary Sensor | `using_internal_temperature`      | A virtual sensor (provided by MITP, no the equipment) indicating the internal temperature sensor is being used |
 | Binary Sensor | `isee_status`                     | Indicates if i-See is enabled on supported systems.                         |
-| Select        | `temperature_source_select`       | The currently active room temperature source reported to the heat pump.     |
-| Select        | `vane_position_select`            | The position of the vertical vane on the heat pump.                         |
-| Select        | `horizontal_vane_position_select` | The position of the horizontal vane on the heat pump.                       |
+| Binary Sensor | `heatpump_connected`              | [`v2` only] Indicates if the heat pump is answering.                        |
+| Binary Sensor | `thermostat_command_received`     | Turns on briefly when a connected thermostat changes a setting.             |
+| Select        | `temperature_source`              | The currently active room temperature source reported to the heat pump.     |
+| Select        | `vane_position`                   | The position of the vertical vane on the heat pump.                         |
+| Select        | `horizontal_vane_position`        | The position of the horizontal vane on the heat pump.                       |
 | Button        | `filter_reset_button`             | Resets the filter-change reminder on supported systems.                     |
-| Switch        | `zone_#` (For # 1-9)              | Switch to enable a zone if supported.                                       |
+| Switch        | `zone_#` (For # 1-8)              | Switch to enable a zone if supported.                                       |
 
 Note that these sensors are not enabled by default and must be explicitly added by the user (see [supported sub-components](./configuration/subcomponents.md) for more).
