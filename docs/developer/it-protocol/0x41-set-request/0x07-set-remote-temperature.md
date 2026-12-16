@@ -19,5 +19,5 @@ Certain thermostats (or units) may also possibly expect byte 2 to contain a valu
 [HP Room Temperature][legacy-temp-hp] format, though this hasn't been strongly confirmed yet.
 
 [legacy-temp]: ../data-types/temperature-units.md#thermostat-room-temperature
-[legacy-temp-hp]: ../data-types/temperature-units.md#heat-pump-room-temperatures
+[legacy-temp-hp]: ../data-types/temperature-units.md#heat-pump-room-temperature
 [temp-a]: ../data-types/temperature-units.md#enhanced-temperatures

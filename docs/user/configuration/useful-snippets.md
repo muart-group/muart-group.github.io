@@ -386,20 +386,24 @@ globals:
 ```
 </details>
 
-Then you can use this lambda to convert between the C in the table to F for reporting to Home Assistant.  In this example the result is reported as a separate sensor.
+Then you can use this lambda to convert between the C in the table to F for reporting to Home Assistant.  In this example the result is reported as a separate sensor.  Both parts go in the ESPHome configuration, and `temperature_source_in_c` is the `id` of the sensor to convert.
 
 ```yaml
 sensor:
   - platform: template
-      name: "Temperature In F"
-      lambda: |-
-        float celsius = id(temperature_source_in_c).state;
-        for (int i = 0; i < sizeof(id(m_ctof_c))/sizeof(id(m_ctof_c)[0]); i++) {
-          if (id(m_ctof_c)[i] == celsius) {
-            return id(m_ctof_f)[i];
-          }
+    name: "Temperature In F"
+    unit_of_measurement: "°F"
+    device_class: temperature
+    state_class: measurement
+    accuracy_decimals: 0
+    lambda: |-
+      float celsius = id(temperature_source_in_c).state;
+      for (int i = 0; i < sizeof(id(m_ctof_c))/sizeof(id(m_ctof_c)[0]); i++) {
+        if (id(m_ctof_c)[i] == celsius) {
+          return id(m_ctof_f)[i];
         }
-        // Default fallback if exact match is not found
-        return (celsius * 9.0 / 5.0) + 32.0;
-      update_interval: 60s
+      }
+      // Default fallback if exact match is not found
+      return (celsius * 9.0 / 5.0) + 32.0;
+    update_interval: 60s
 ```
