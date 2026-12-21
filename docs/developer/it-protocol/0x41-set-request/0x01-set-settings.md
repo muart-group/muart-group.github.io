@@ -3,23 +3,24 @@
 This command is used to issue a new operation state to the heat pump. It controls core behaviors like power, mode,
 target temperature, and similar.
 
-| Byte | Purpose                   | Possible Values                            | Supported by mUART | Notes                                                          |
-|------|---------------------------|--------------------------------------------|--------------------|----------------------------------------------------------------|
-| 0    | Command Type              | 0x01                                       | Yes                |
-| 1-2  | Update Flags              | Traditional hex flags                      | Partially          | Indicates which parameters to update.                          |
-| 3    | Power                     | 0x00: Off<br/>0x01: On<br/>0x02: Test Mode | No                 | Update flag 0x0001                                             |
-| 4    | Operating Mode            | [Operating Modes](#operating-modes)        | No                 | Update flag 0x0002                                             |
-| 5    | Legacy Target Temperature | [Legacy Setpoint Temperature][legacy-temp] |                    | Update flag 0x0004                                             |
-| 6    | Fan                       | [Fan Modes](#fan-modes)                    |                    | Update flag 0x0008<br/>Not all values supported for all units. |
-| 7    | Vertical Vane             | [Vertical Vane](#vertical-vane)            |                    | Update flag 0x0010<br/>Defaults to 0x5 on air handlers (?)     |
-| 8    |
-| 9    |
-| 10   |
-| 11   | Remote Prohibit Flags     | [Remote Prohibit Flags](#prohibit-flags)   |                    | Update Flag 0x0040                                             |
-| 12   |
-| 13   | Horizontal Vane           | [Horizontal Vane](#horizontal-vane)        |                    | Update Flag 0x0100                                             |
-| 14   | Target Temperature        | [Enhanced Temperature][temp-a]             |                    | Update Flag 0x0004.<br/>Takes priority over legacy temperature |
-| 15   |
+| Byte | Purpose                   | Possible Values                            | Supported by mUART | Notes                                                 |
+|------|---------------------------|--------------------------------------------|--------------------|-------------------------------------------------------|
+| 0    | Command Type              | 0x01                                       | Yes                |                                                       |
+| 1    | Update Flags              | Bitmask                                    | Partially          | Indicates which parameters to update ("Flag" below).  |
+| 2    | Update Flags 2            | Bitmask                                    | Partially          | Indicates which parameters to update ("Flag2" below). |
+| 3    | Power                     | 0x00: Off<br/>0x01: On<br/>0x02: Test Mode | No                 | Flag 0x01                                             |
+| 4    | Operating Mode            | [Operating Modes](#operating-modes)        | No                 | Flag 0x02                                             |
+| 5    | Legacy Target Temperature | [Legacy Setpoint Temperature][legacy-temp] |                    | Flag 0x04                                             |
+| 6    | Fan                       | [Fan Modes](#fan-modes)                    |                    | Flag 0x08<br/>Not all values supported for all units. |
+| 7    | Vertical Vane             | [Vertical Vane](#vertical-vane)            |                    | Flag 0x10<br/>Defaults to 0x5 on air handlers (?)     |
+| 8    |                           |                                            |                    |                                                       |
+| 9    |                           |                                            |                    |                                                       |
+| 10   |                           |                                            |                    |                                                       |
+| 11   | Remote Prohibit Flags     | [Remote Prohibit Flags](#prohibit-flags)   |                    | Flag 0x40                                             |
+| 12   |                           |                                            |                    |                                                       |
+| 13   | Horizontal Vane           | [Horizontal Vane](#horizontal-vane)        |                    | Flag2 0x01                                            |
+| 14   | Target Temperature        | [Enhanced Temperature][temp-a]             |                    | Flag 0x04.<br/>Takes priority over legacy temperature |
+| 15   |                           |                                            |                    |                                                       |
 
 [legacy-temp]: ../data-types/temperature-units.md#legacy-setpoint-temperatures
 [temp-a]: ../data-types/temperature-units.md#enhanced-temperatures
@@ -29,6 +30,9 @@ target temperature, and similar.
 ```
 [FC.41.01.30.10] 01.07.00.01.01.00.FF.01.00.00.00.00.00.00.AE.00 C6
 ```
+
+Update Flags is `07` (power, mode and target temperature) and Update Flags 2 is `00`: turn on, in heat, to 23 °C. The fan
+and vane bytes are filled in, but their flags are not set.
 
 ## Operating Modes
 
