@@ -22,7 +22,7 @@ the MSZ-GE##VA and MSZ-FD##VA units, but otherse may be affected.
 [FC.62.01.30.10]09.00.00.00.02.40.00.00.00.00.00.00.00.00.00.00 12  // wall unit heat request
 [FC.62.01.30.10]09.00.00.00.01.40.00.00.00.00.00.00.00.00.00.00 13  // wall unit in idle
 [FC.62.01.30.10]09.00.00.00.01.41.00.00.00.00.00.00.00.00.00.00 12  // wall unit in auto, idling
-[FC.62.01.30.10]09.00.00.00.01.42.00.00.00.00.00.00.00.00.00.00 12  // wall unit in auto, heating
+[FC.62.01.30.10]09.00.00.00.01.42.00.00.00.00.00.00.00.00.00.00 11  // wall unit in auto, heating
 ```
 
 ## Status Flags

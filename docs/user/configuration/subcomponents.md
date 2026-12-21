@@ -15,6 +15,9 @@ binary_sensor:
     filter_status:
       # Reports if filter needs to be replaced (false = OK)
       name: "Filter Status"
+    heatpump_connected:
+      # Reports if the heat pump is answering (v2 only)
+      name: "Heat Pump Connected"
     isee_status:
       # Reports if i-see is enabled
       name: "i-see Status"
@@ -27,6 +30,11 @@ binary_sensor:
     using_internal_temperature:
       # Reports if system is using internal temperature sensor
       name: "On Internal Temperature"
+
+    # Only available if a thermostat is connected
+    thermostat_command_received:
+      # Turns on briefly when the thermostat changes a setting
+      name: "Thermostat Command Received"
 
 sensor:
   - platform: mitsubishi_itp
@@ -109,9 +117,10 @@ On supported units, each switch controls one zone. At least one zone needs to be
 
 ```yml
 switch:
-  zone_1:
-    name: "Zone 1"
-  ...
-  zone_9:
-    name: "Zone 9"
+  - platform: mitsubishi_itp
+    zone_1:
+      name: "Zone 1"
+    # ...
+    zone_8:
+      name: "Zone 8"
 ```

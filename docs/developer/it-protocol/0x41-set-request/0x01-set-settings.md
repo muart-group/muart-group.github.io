@@ -22,7 +22,7 @@ target temperature, and similar.
 | 14   | Target Temperature        | [Enhanced Temperature][temp-a]             |                    | Flag 0x04.<br/>Takes priority over legacy temperature |
 | 15   |                           |                                            |                    |                                                       |
 
-[legacy-temp]: ../data-types/temperature-units.md#legacy-setpoint-temperatures
+[legacy-temp]: ../data-types/temperature-units.md#setpoint-temperature
 [temp-a]: ../data-types/temperature-units.md#enhanced-temperatures
 
 ### Sample Packets

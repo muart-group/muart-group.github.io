@@ -7,8 +7,8 @@ If an MHK2 is connected [and configured](thermostat.md), it will automatically a
 :::
 
 :::note
-If an update from the sensor is not received after 7 min, the component will switch back to using the heat pump's 
-internal temperature sensor. Ensure any sensors report at least every 7 minutes.
+If an update from the sensor is not received after 8 min (by default), the component will switch back to using the heat pump's 
+internal temperature sensor. Ensure any sensors report at least every 8 minutes.
 
 The heat pump itself will revert back to the internal sensor after approximately 10 minutes without an update, and this
 component enforces that check. Some units revert much sooner (around a minute), which can cause unexpected timeouts even during an ESP32 reboot/update; see

@@ -68,10 +68,35 @@ natively supported by ESPHome or Home Assistant.
 
 Sub-components (like sensors) need to be explictly added to the configuration.  Additional information is available [on the Sub-Components documentation page](./subcomponents.md).
 
+### `hide_unused_setpoints`
+
+Only in `v2`. Setting `hide_unused_setpoints` to `true` publishes only the setpoints the current mode uses: the low one in
+`HEAT`, the high one in `COOL` and `DRY`, both in `HEAT_COOL`, and neither in `OFF` and `FAN_ONLY`. The hidden setpoints
+are still remembered. Defaults to `false`.
+
+```yaml
+climate:
+  - platform: mitsubishi_itp
+    # ...
+    hide_unused_setpoints: true
+```
+
 ### `enhanced_mhk` (🧪Experimental)
 
 Setting `enhanced_mhk` to `true` will cause the MITP Component to attempt to emulate a Kumo adapter, enabling additional functionality for connected MHK2s. This feature is still experimental, but MHK2 humidity and Auto setpoints seem relatively stable (time sync is mostly supported but a bit mysterious).
 
+It needs a [time component](https://esphome.io/components/time/), which sets the MHK2's clock:
+
+```yaml
+time:
+  - platform: homeassistant
+
+climate:
+  - platform: mitsubishi_itp
+    # ...
+    enhanced_mhk: true
+```
+
 ### `mhk_fahrenheit_correction` (🧪Experimental)
 
-All temperatures used by Mitsubishi equipment and the MITP Component are in Celcius. Home Assistant will round these values to the closest Fahrenheit value. MHK2 thermostats, on the otherhand, will use a [lookup table](http://localhost:3000/user/configuration/useful-snippets#use-mitsubishi-temperature-conversion) to convert between C and F. This means that the temperature / setpoint displayed on an MHK2 might not match that shown in Home Assistant (though both will result in the same *actual* C temperatures in the equipment). Enabling `mhk_fahrenheit_correction` will attempt to trick the MHK2 into showing the same "normal" rounded F values that are shown in Home Assistant for current and setpoint temperatures.
+All temperatures used by Mitsubishi equipment and the MITP Component are in Celcius. Home Assistant will round these values to the closest Fahrenheit value. MHK2 thermostats, on the otherhand, will use a [lookup table](./useful-snippets.md#use-mitsubishi-temperature-conversion) to convert between C and F. This means that the temperature / setpoint displayed on an MHK2 might not match that shown in Home Assistant (though both will result in the same *actual* C temperatures in the equipment). Enabling `mhk_fahrenheit_correction` will attempt to trick the MHK2 into showing the same "normal" rounded F values that are shown in Home Assistant for current and setpoint temperatures.
